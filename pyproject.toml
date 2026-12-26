@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifixai-dashboard-community"
+version = "0.1.0"
+description = "Independent local audit dashboard for the iFixAI Python API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["ifixai==4.4.0", "fastapi>=0.110,<1", "uvicorn>=0.27,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.27,<1"]
+
+[project.scripts]
+ifixai-dashboard = "ifixai_dashboard.dashboard:main"
+
+[tool.setuptools]
+packages = ["ifixai_dashboard"]
+
+[tool.setuptools.package-data]
+ifixai_dashboard = ["dashboard.html"]
